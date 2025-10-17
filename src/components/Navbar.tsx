@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -13,11 +14,18 @@ export default function Navbar() {
         <Link href="/" className="text-2xl font-bold">
           DevConnect
         </Link>
-        <div className="space-x-4">
+        <div className="flex items-center space-x-4">
           {user ? (
             <>
-              <Link href="/profile" className="hover:text-gray-300">
-                Profile
+              <Link
+                href="/profile"
+                className="flex items-center space-x-2 hover:text-gray-300"
+              >
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src="" alt={user.name} />
+                  <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span>{user.name}</span>
               </Link>
               <Button
                 variant="outline"

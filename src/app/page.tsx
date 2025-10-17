@@ -1,30 +1,98 @@
-import Link from "next/link";
+"use client";
+
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { useAuth } from "@/context/AuthContext";
+import { toast } from "sonner";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
-export default function Home() {
+interface Project {
+  _id: string;
+  title: string;
+  description: string;
+  tag: string[];
+  author: { name: string; email: string };
+}
+
+export default function HomePage() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { token } = useAuth();
+
+  useEffect(() => {
+    async function fetchProjects() {
+      try {
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_URL}/project`
+        );
+        setProjects(response.data.data);
+        setLoading(false);
+        console.log(response.data.data);
+      } catch (error) {
+        toast.error("Failed to fetch projects");
+        setLoading(false);
+      }
+    }
+    fetchProjects();
+  }, [token]);
+
+  if (loading) {
+    return <div className="text-center p-8">Loading...</div>;
+  }
+
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-background to-muted p-4">
-      <div className="text-center space-y-6 max-w-md">
-        <div className="space-y-2">
-          <h1 className="text-4xl font-bold text-foreground">DevConnect</h1>
-          <p className="text-muted-foreground">
-            Share your projects. Collaborate with developers.
-          </p>
-        </div>
-
-        <div className="flex gap-3 justify-center pt-4">
-          <Link href="/login">
-            <Button variant="default" size="lg">
-              Sign In
+    <div>
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold">Explore Projects</h1>
+        {token && (
+          <Link href="/projects/new">
+            <Button className="bg-primary hover:bg-primary/90">
+              Create Project
             </Button>
           </Link>
-          <Link href="/signup">
-            <Button variant="outline" size="lg">
-              Create Account
-            </Button>
-          </Link>
-        </div>
+        )}
       </div>
-    </main>
+      {projects?.length === 0 ? (
+        <p className="text-gray-600">
+          No projects found. Start by creating one!
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects?.map((project) => (
+            <Card
+              key={project._id}
+              className="hover:shadow-lg transition-shadow"
+            >
+              <CardHeader>
+                <CardTitle>{project.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">{project.description}</p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tag.map((tag) => (
+                    <span
+                      key={tag}
+                      className="bg-secondary text-gray-800 text-sm px-2 py-1 rounded"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <p className="text-sm text-gray-500">
+                  By {project.author.name}
+                </p>
+                <Link href={`/projects/${project._id}`}>
+                  <Button variant="outline" className="mt-4">
+                    View Details
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
