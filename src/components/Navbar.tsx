@@ -21,7 +21,7 @@ export default function Navbar() {
                 href="/profile"
                 className="flex items-center space-x-2 hover:text-gray-300"
               >
-                <Avatar className="h-8 w-8">
+                <Avatar className="h-8 w-8 text-black font-extrabold">
                   <AvatarImage src="" alt={user.name} />
                   <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                 </Avatar>
@@ -30,7 +30,7 @@ export default function Navbar() {
               <Button
                 variant="outline"
                 onClick={logout}
-                className="text-white border-white hover:bg-gray-800"
+                className="text-black border-white hover:bg-gray-800"
               >
                 Logout
               </Button>

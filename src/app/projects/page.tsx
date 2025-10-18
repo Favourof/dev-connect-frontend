@@ -25,7 +25,7 @@ export default function ProjectsPage() {
     async function fetchProjects() {
       try {
         const response = await axios.get(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/projects`,
+          `${process.env.NEXT_PUBLIC_API_URL}/api/project`,
           {
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           }
@@ -87,7 +87,7 @@ export default function ProjectsPage() {
                 <p className="text-sm text-gray-500">
                   By {project.author.name}
                 </p>
-                <Link href={`/projects/${project._id}`}>
+                <Link href={`/project/${project._id}`}>
                   <Button variant="outline" className="mt-4">
                     View Details
                   </Button>
