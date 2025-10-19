@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { useEffect } from "react";
@@ -44,7 +43,7 @@ type SubmitValues = {
 };
 
 export default function CreateProjectPage() {
-  const { token, user } = useAuth();
+  const { token } = useAuth();
   const router = useRouter();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -82,6 +81,7 @@ export default function CreateProjectPage() {
       router.push("/");
     } catch (error) {
       toast.error("Failed to create project");
+      console.log(error);
     }
   };
 
