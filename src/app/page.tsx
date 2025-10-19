@@ -1,5 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
@@ -69,7 +67,7 @@ export default function HomePage() {
         setHasMore(pageNum < response.data.pages);
         setLoading(false);
         setLoadingMore(false);
-      } catch (error: any) {
+      } catch (error) {
         console.error(
           "Fetch projects error:",
           error.response?.data || error.message
@@ -82,13 +80,12 @@ export default function HomePage() {
     [token]
   );
 
-  // Initial fetch and reset on search/tag change
   useEffect(() => {
-    console.log("Token:", token); // Debug token
+    console.log("Token:", token);
     setPage(1);
     setHasMore(true);
     fetchProjects(1, true);
-  }, [fetchProjects, searchTerm, selectedTag]);
+  }, [fetchProjects, searchTerm, selectedTag, token]);
 
   // Handle search and tag filtering
   useEffect(() => {
@@ -109,7 +106,7 @@ export default function HomePage() {
   // Infinite scroll observer
   useEffect(() => {
     if (loading || loadingMore || !hasMore) return;
-
+    const currentRef = loadMoreRef.current; // ✅ capture ref
     observer.current = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -125,8 +122,8 @@ export default function HomePage() {
     }
 
     return () => {
-      if (loadMoreRef.current && observer.current) {
-        observer.current.unobserve(loadMoreRef.current);
+      if (currentRef && observer.current) {
+        observer.current.unobserve(currentRef);
       }
     };
   }, [loading, loadingMore, hasMore, page, fetchProjects]);
@@ -159,7 +156,7 @@ export default function HomePage() {
           ? "Project liked!"
           : "Project unliked!"
       );
-    } catch (error: any) {
+    } catch (error) {
       console.error(
         "Like project error:",
         error.response?.data || error.message
@@ -170,7 +167,7 @@ export default function HomePage() {
 
   // Handle comment submission
   const handleCommentSubmit = async (projectId: string) => {
-    console.log("Comment submit clicked for project:", projectId); // Debug click
+    console.log("Comment submit clicked for project:", projectId);
     if (!token) {
       toast.error("Please log in to comment");
       return;
@@ -189,7 +186,7 @@ export default function HomePage() {
       setCommentInputs((prev) => ({ ...prev, [projectId]: "" }));
       await fetchProjects(1, true); // Refetch to update comment count
       toast.success("Comment posted!");
-    } catch (error: any) {
+    } catch (error) {
       console.error(
         "Comment post error:",
         error.response?.data || error.message

@@ -10,7 +10,17 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // Extend recommended Next.js and TypeScript rules
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+
+  // Custom rule configuration
+  {
+    rules: {
+      "@typescript-eslint/no-explicit-any": "error",
+    },
+  },
+
+  // Ignore unnecessary files and folders
   {
     ignores: [
       "node_modules/**",

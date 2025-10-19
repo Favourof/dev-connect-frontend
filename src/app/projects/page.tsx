@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useAuth } from "@/context/AuthContext";
@@ -32,7 +31,7 @@ export default function ProjectsPage() {
         );
         setProjects(response.data);
         setLoading(false);
-      } catch (error: any) {
+      } catch (error) {
         console.log(error);
 
         toast.error("Failed to fetch projects");

@@ -55,7 +55,7 @@ export default function SignupPage() {
       await register(values.name, values.email, values.password);
       // Success toast and redirect handled by AuthContext
     } catch (error) {
-      // Error toast handled by AuthContext
+      console.log(error);
     }
   };
 

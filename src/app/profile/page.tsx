@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -56,6 +55,8 @@ export default function ProfilePage() {
         setProjects(response.data.data);
         setLoading(false);
       } catch (error) {
+        console.log(error);
+
         toast.error("Failed to fetch your projects");
         setLoading(false);
       }
@@ -88,6 +89,8 @@ export default function ProfilePage() {
           : "Project unliked!"
       );
     } catch (error) {
+      console.log(error);
+
       toast.error("Failed to like project");
     }
   };
@@ -111,6 +114,8 @@ export default function ProfilePage() {
       setCommentInputs((prev) => ({ ...prev, [projectId]: "" }));
       toast.success("Comment posted!");
     } catch (error) {
+      console.log(error);
+
       toast.error("Failed to post comment");
     }
   };

@@ -1,9 +1,7 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import axios from "axios";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
@@ -29,7 +27,6 @@ interface Project {
 export default function ProjectDetailsPage() {
   const { id } = useParams();
   const { token, user } = useAuth();
-  const router = useRouter();
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
   const [commentInput, setCommentInput] = useState("");
@@ -43,7 +40,7 @@ export default function ProjectDetailsPage() {
         );
         setProject(response.data.data);
         setLoading(false);
-      } catch (error: any) {
+      } catch (error) {
         console.error(
           "Fetch project error:",
           error.response?.data || error.message
@@ -74,7 +71,7 @@ export default function ProjectDetailsPage() {
           ? "Project liked!"
           : "Project unliked!"
       );
-    } catch (error: any) {
+    } catch (error) {
       console.error(
         "Like project error:",
         error.response?.data || error.message
@@ -107,7 +104,7 @@ export default function ProjectDetailsPage() {
       );
       setProject(response.data.data);
       toast.success("Comment posted!");
-    } catch (error: any) {
+    } catch (error) {
       console.error(
         "Comment post error:",
         error.response?.data || error.message

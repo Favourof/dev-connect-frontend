@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { useEffect } from "react";
@@ -49,9 +48,8 @@ export default function LoginPage() {
   const onSubmit = async (values: FormValues) => {
     try {
       await login(values.email, values.password);
-      // Success toast and redirect handled by AuthContext
     } catch (error) {
-      // Error toast handled by AuthContext
+      console.log(error);
     }
   };
 
