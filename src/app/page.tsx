@@ -106,7 +106,7 @@ export default function HomePage() {
   // Infinite scroll observer
   useEffect(() => {
     if (loading || loadingMore || !hasMore) return;
-    const currentRef = loadMoreRef.current; // ✅ capture ref
+    const currentRef = loadMoreRef.current;
     observer.current = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -233,11 +233,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen">
-      {/* Test Button */}
-      <div className="container mx-auto py-4">
-        <Button onClick={handleTestClick}>Test Interactivity</Button>
-      </div>
-
       {/* Hero Section */}
       <motion.section
         initial={{ opacity: 0, y: -20 }}
