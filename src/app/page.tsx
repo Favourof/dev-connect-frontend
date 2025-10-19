@@ -211,12 +211,6 @@ export default function HomePage() {
     new Set(projects.flatMap((project) => project.tag))
   );
 
-  // Test button for interactivity
-  const handleTestClick = () => {
-    console.log("Test button clicked!");
-    toast.info("Test button clicked!");
-  };
-
   if (loading && page === 1) {
     return (
       <div className="flex justify-center items-center h-screen">
